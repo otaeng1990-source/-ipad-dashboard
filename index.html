@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>아이패드 대시보드</title>
-<meta name="claude:search" content="아이패드 가로 화면용 홈 대시보드. 큰 시계와 날씨·미세먼지, 시간별 예보, 네이버·유튜브·유튜브 뮤직 검색창, Brave로 여는 유튜브 뮤직 바로가기, 단축어 앱으로 Brave 음악을 조작하는 재생·볼륨 버튼, 편집 가능한 앱 버튼, 사진 액자 슬라이드쇼가 한 화면에 있습니다. 어두운 유리 카드 스타일의 스마트 디스플레이·런처 화면입니다.">
+<meta name="claude:search" content="아이패드 가로 화면용 홈 대시보드. 큰 시계와 날씨·미세먼지, 시간별 예보, 네이버·유튜브·유튜브 뮤직 검색창, Brave로 여는 Brave·네이버·유튜브 아이콘, 단축어 앱으로 Brave 음악을 조작하는 재생·볼륨 버튼, 3분마다 무작위로 바뀌는 사진 액자가 한 화면에 있습니다. 어두운 유리 카드 스타일의 스마트 디스플레이·런처 화면입니다.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -69,6 +69,7 @@ a{color:inherit;text-decoration:none}
 .vol svg{width:24px;height:24px;flex:none}
 .vol input{flex:1;accent-color:var(--acc);height:32px}
 .vol b{width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+.wk{border:0;background:none;color:var(--dim);font-size:13px;padding:8px 0;cursor:pointer}
 .lnk{border:0;background:none;color:var(--acc);font-weight:700;font-size:13px;padding:6px 0;cursor:pointer}
 .steps{margin:0 0 10px;padding-left:20px;font-size:15px;line-height:1.55;-webkit-user-select:text;user-select:text}
 .steps li{margin-bottom:8px}
@@ -92,35 +93,18 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 /* app tiles */
-.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px}
-.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:1.15;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045));border:1px solid var(--line);border-radius:var(--r);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.28);font-weight:700;font-size:15px;color:#e6eaef;cursor:pointer;text-align:center;padding:8px}
+.apps{display:flex;gap:14px;flex-wrap:wrap}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:92px;height:92px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045));border:1px solid var(--line);border-radius:var(--r);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.28);font-weight:700;font-size:15px;color:#e6eaef;cursor:pointer;text-align:center;padding:8px}
 .tile:active{transform:scale(.97)}
 .ic{width:58px;height:58px;border-radius:15px;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .ic svg{width:100%;height:100%}
 .ic.l{font-size:26px;font-weight:800;color:#fff}
 .tile .st{position:absolute;top:12px;right:12px}
-.tile.add{color:var(--dim);border-style:dashed;background:rgba(255,255,255,.025);box-shadow:none}
-.tile.add span{font-size:32px;font-weight:300;line-height:1}
 
-.editing .xb{display:grid}
-.xb{display:none;position:absolute;top:-7px;left:-7px;width:28px;height:28px;border-radius:50%;background:#ef4444;color:#fff;place-items:center;font-weight:800;font-size:16px;border:2px solid var(--bg)}
-.editing .tile:not(.add),.editing .chip{outline:1px dashed rgba(255,255,255,.35)}
 
-/* chips */
-.chips{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{position:relative;flex:none;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 12px;border-radius:15px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:15px;color:#dde3e9;cursor:pointer}
-.chip .ci{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff}
-.chip .ci svg{width:100%;height:100%}
 
 /* frame */
-.frame{flex:1;min-height:250px;display:grid;grid-template-columns:minmax(190px,.42fr) minmax(0,1fr);gap:16px;padding:16px}
-.fi{display:flex;flex-direction:column;gap:6px;padding:4px}
-.fi h3{margin:0;font-size:22px;line-height:1.15}
-.fk{font-size:13px;font-weight:800;color:#fde047;display:flex;align-items:center;gap:6px}
-.fb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
-.fb button,.fb label{min-height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);font-weight:700;font-size:15px;display:grid;place-items:center;cursor:pointer;color:#e6eaef}
-.fb .pri{color:var(--acc)}
+.frame{flex:1;min-height:250px;display:grid;padding:12px}
 .pv{position:relative;border-radius:18px;overflow:hidden;background:#0d0f12;min-height:200px}
 .pv .bgb{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(28px) brightness(.6);transform:scale(1.1)}
 .pv img.m{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s}
@@ -159,7 +143,7 @@ dialog h2{margin:0 0 14px;font-size:20px}
  .frame{min-height:360px}
  .cal{min-height:300px}
 }
-@media (max-width:560px){.frame{grid-template-columns:minmax(0,1fr)}.pv{min-height:260px}.hours{grid-template-columns:repeat(6,minmax(0,1fr))}.hours .h:nth-child(n+7){display:none}}
+@media (max-width:560px){.pv{min-height:260px}.hours{grid-template-columns:repeat(6,minmax(0,1fr))}.hours .h:nth-child(n+7){display:none}}
 @media (prefers-reduced-motion:reduce){.pv img.m{transition:none}.tile:active{transform:none}}
 </style>
 </head>
@@ -167,7 +151,7 @@ dialog h2{margin:0 0 14px;font-size:20px}
 <main class="wrap" id="wrap">
  <section class="col">
   <div class="card clock">
-   <div class="top"><span><i class="dot off" id="wdot"></i><b id="greet">iPad</b></span><span class="sub" id="wakeTxt">잠자기 방지 꺼짐</span></div>
+   <div class="top"><span><i class="dot off" id="wdot"></i><b id="greet">iPad</b></span><button type="button" class="wk" id="wakeTxt">잠자기 방지 꺼짐</button></div>
    <div>
     <div class="time" id="time">--:--<small id="sec">00</small></div>
     <div class="date" id="date"></div>
@@ -210,58 +194,22 @@ dialog h2{margin:0 0 14px;font-size:20px}
     <button class="go" type="submit">검색</button>
    </form>
    <button class="pill" id="setB" type="button" aria-label="설정">설정</button>
-   <button class="pill" id="editB" type="button">편집</button>
   </div>
 
   <div class="apps" id="apps"></div>
 
-  <div>
-   <div class="row" style="margin:0 2px 6px"><span class="lbl">바로가기</span><span class="sp"></span><span class="sub">Brave에서 열기</span></div>
-   <div class="chips" id="chips"></div>
-  </div>
 
   <div class="card frame">
-   <div class="fi">
-    <div class="fk"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" rx="2" fill="#fde047"/><path d="M3 12l3.5-4 2.5 3 2-2 2 3z" fill="#a16207"/></svg>사진 액자</div>
-    <h3>내 사진</h3>
-    <div class="sub" id="pcount">사진 없음</div>
-    <div class="fb">
-     <button type="button" id="prev">‹ 이전</button>
-     <button type="button" id="next">다음 ›</button>
-     <label class="pri" for="pf">+ 사진 추가</label>
-     <button type="button" class="pri" id="fullB">전체화면</button>
-    </div>
-    <input id="pf" type="file" accept="image/*" multiple hidden>
-   </div>
    <div class="pv" id="pv">
     <div class="bgb" id="bgb"></div>
     <img class="m" id="im1" alt="">
     <img class="m" id="im2" alt="">
-    <div class="empty" id="pempty"><div><svg viewBox="0 0 120 90"><rect x="6" y="8" width="108" height="76" rx="8" fill="#2a2f37"/><rect x="14" y="16" width="92" height="60" rx="4" fill="#3a4250"/><circle cx="84" cy="32" r="8" fill="#fde047"/><path d="M14 76l28-30 20 20 14-12 30 22z" fill="#5cc8f2"/><path d="M14 76l28-30 20 20z" fill="#3b93b5"/></svg>사진을 추가하면 액자처럼 넘어가요<br><span class="sub">사진은 이 아이패드에만 저장돼요</span></div></div>
+    <div class="empty" id="pempty"><div><svg viewBox="0 0 120 90"><rect x="6" y="8" width="108" height="76" rx="8" fill="#2a2f37"/><rect x="14" y="16" width="92" height="60" rx="4" fill="#3a4250"/><circle cx="84" cy="32" r="8" fill="#fde047"/><path d="M14 76l28-30 20 20 14-12 30 22z" fill="#5cc8f2"/><path d="M14 76l28-30 20 20z" fill="#3b93b5"/></svg>설정에서 사진을 추가하면<br>3분마다 무작위로 바뀌어요</div></div>
     <div class="ov"><b id="ovt">--:--</b><span id="ovd"></span></div>
    </div>
   </div>
  </section>
 </main>
-
-<dialog id="ed">
- <form method="dialog" id="edf">
-  <h2 id="edT">버튼 추가</h2>
-  <label class="f">이름<input id="eName" maxlength="20" placeholder="예: 멜론 차트"></label>
-  <label class="f">주소<input id="eUrl" inputmode="url" placeholder="https://… 또는 앱 주소 (youtube://)"></label>
-  <div class="f">종류<div class="seg" id="eKind"><button type="button" data-v="app">앱 버튼</button><button type="button" data-v="chip">바로가기</button></div></div>
-  <div class="f">열기<div class="seg" id="eVia"><button type="button" data-v="brave">Brave에서</button><button type="button" data-v="direct">그대로 열기</button></div></div>
-  <div class="f">색상<div class="sw" id="eCol"></div></div>
-  <div class="acts">
-   <button type="button" class="del" id="eDel">삭제</button>
-   <button type="button" id="eL">◀ 앞으로</button>
-   <button type="button" id="eR">뒤로 ▶</button>
-   <span class="sp"></span>
-   <button type="button" id="eCancel">취소</button>
-   <button type="button" class="ok" id="eSave">저장</button>
-  </div>
- </form>
-</dialog>
 
 <dialog id="md">
  <div class="dlgsc">
@@ -291,10 +239,9 @@ dialog h2{margin:0 0 14px;font-size:20px}
    <span class="sub" id="sGeoMsg"></span>
   </div>
   <div class="f">웹 링크 열 브라우저<div class="seg" id="sBr"><button type="button" data-v="brave">Brave 앱</button><button type="button" data-v="default">기본 브라우저</button></div></div>
-  <div class="f">사진 넘김 간격<div class="seg" id="sInt"><button type="button" data-v="5">5초</button><button type="button" data-v="10">10초</button><button type="button" data-v="30">30초</button><button type="button" data-v="60">1분</button></div></div>
+  <div class="f">내 사진 (3분마다 무작위로 바뀜)<div class="row" style="flex-wrap:wrap;gap:8px"><label class="pill" for="pf" style="display:grid;place-items:center">+ 사진 추가</label><span class="sub" id="sPc">사진 없음</span></div><input id="pf" type="file" accept="image/*" multiple hidden></div>
   <div class="acts">
    <button type="button" class="del" id="sClr">사진 모두 지우기</button>
-   <button type="button" class="del" id="sReset">버튼 초기화</button>
    <span class="sp"></span>
    <button type="button" class="ok" id="sSave">저장</button>
   </div>
@@ -325,26 +272,17 @@ const icHtml=(it,cls)=>ICON[it.icon]?`<span class="${cls}">${ICON[it.icon]}</spa
 /* ---------- state ---------- */
 const DEF=()=>({
  items:[
-  {id:'ytm',kind:'app',name:'YouTube Music',url:'https://music.youtube.com',via:'brave',icon:'ytm'},
-  {id:'yt',kind:'app',name:'YouTube',url:'youtube://',via:'direct',icon:'yt'},
-  {id:'nv',kind:'app',name:'네이버',url:'naversearchapp://',via:'direct',icon:'naver'},
   {id:'br',kind:'app',name:'Brave',url:'brave://',via:'direct',icon:'brave'},
-  {id:'wake',kind:'app',name:'잠자기 방지',special:'wake',icon:'wake'},
-  {id:'frame',kind:'app',name:'액자 모드',special:'frame',icon:'frame'},
-  {id:'c1',kind:'chip',name:'YT Music 홈',url:'https://music.youtube.com',via:'brave',icon:'ytm'},
-  {id:'c2',kind:'chip',name:'좋아요 표시한 음악',url:'https://music.youtube.com/playlist?list=LM',via:'brave',color:'#ec4899'},
-  {id:'c3',kind:'chip',name:'보관함',url:'https://music.youtube.com/library',via:'brave',color:'#8b5cf6'},
-  {id:'c4',kind:'chip',name:'둘러보기',url:'https://music.youtube.com/explore',via:'brave',color:'#f59e0b'},
-  {id:'c5',kind:'chip',name:'YouTube 구독',url:'youtube://www.youtube.com/feed/subscriptions',via:'direct',icon:'yt'},
-  {id:'c6',kind:'chip',name:'네이버 뉴스',url:'https://m.news.naver.com',via:'brave',icon:'naver'},
-  {id:'c7',kind:'chip',name:'네이버 날씨',url:'https://m.weather.naver.com',via:'brave',color:'#06b6d4'}
+  {id:'nv',kind:'app',name:'네이버',url:'naversearchapp://',via:'direct',icon:'naver'},
+  {id:'yt',kind:'app',name:'YouTube',url:'youtube://',via:'direct',icon:'yt'}
  ],
  loc:{name:'서울',lat:37.5665,lon:126.978},
- browser:'brave',interval:10,engine:'naver',pIdx:0
+ browser:'brave',interval:180,engine:'naver',pIdx:0,v:2
 });
 let S;
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!Array.isArray(S.items))S=DEF();
+if(S.v!==2){S.items=DEF().items;S.interval=180;S.v=2;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 
 const href=(url,via)=>{
@@ -441,68 +379,17 @@ const getLock=async()=>{try{lock=await navigator.wakeLock.request('screen');lock
 const toggleWake=async()=>{if(lock){wantWake=false;await lock.release().catch(()=>{});lock=null;wakeUI()}else{wantWake=true;await getLock()}};
 document.addEventListener('visibilitychange',()=>{if(wantWake&&!lock&&document.visibilityState==='visible')getLock();if(document.visibilityState==='visible')loadWx()});
 
-/* ---------- tiles & chips ---------- */
-let editing=false;
+/* ---------- app icons ---------- */
 const render=()=>{
- const apps=S.items.filter(i=>i.kind==='app'),chips=S.items.filter(i=>i.kind==='chip');
- $('apps').innerHTML=apps.map(it=>{
-  const inner=`${icHtml(it,'ic')}<span>${esc(it.name)}</span><b class="xb">×</b>${it.special==='wake'?'<i class="st dot off"></i>':''}`;
-  return it.special?`<button type="button" class="tile" data-id="${esc(it.id)}">${inner}</button>`:`<a class="tile" data-id="${esc(it.id)}" href="${esc(href(it.url,it.via))}">${inner}</a>`;
- }).join('')+`<button type="button" class="tile add" id="addT"><span>+</span>버튼 추가</button>`;
- $('chips').innerHTML=chips.map(it=>`<a class="chip" data-id="${esc(it.id)}" href="${esc(href(it.url,it.via))}">${icHtml(it,'ci')}${esc(it.name)}<b class="xb">×</b></a>`).join('')+`<button type="button" class="chip" id="addC" style="color:var(--dim)">+ 추가</button>`;
- wakeUI();
+ $('apps').innerHTML=S.items.filter(i=>i.kind==='app').map(it=>`<a class="tile" href="${esc(href(it.url,it.via))}" aria-label="${esc(it.name)}">${icHtml(it,'ic')}</a>`).join('');
 };
-const onItem=e=>{
- if(e.target.closest('#addT')){e.preventDefault();openEd(null,'app');return}
- if(e.target.closest('#addC')){e.preventDefault();openEd(null,'chip');return}
- const el=e.target.closest('[data-id]');if(!el)return;
- const it=S.items.find(i=>i.id===el.dataset.id);if(!it)return;
- if(editing){e.preventDefault();if(e.target.closest('.xb'))del(it);else openEd(it);return}
- if(it.special==='wake')toggleWake();
- if(it.special==='frame')full();
-};
-$('apps').addEventListener('click',onItem);
-$('chips').addEventListener('click',onItem);
-$('editB').addEventListener('click',()=>{editing=!editing;$('wrap').classList.toggle('editing',editing);$('editB').classList.toggle('on',editing);$('editB').textContent=editing?'완료':'편집'});
-
-const del=it=>{const at=S.items.indexOf(it);S.items.splice(at,1);save();render();toast(`'${it.name}' 삭제됨`,()=>{S.items.splice(at,0,it);save();render()})};
-
-/* editor */
-let cur=null,ek='app',ev='brave',ec=COLORS[0];
-$('eCol').innerHTML=COLORS.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="색상 ${c}"></button>`).join('');
+$('wakeTxt').addEventListener('click',toggleWake);
 const segSet=(id,v)=>document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
-const colSet=c=>document.querySelectorAll('#eCol button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
-const openEd=(it,kind)=>{
- cur=it;$('edT').textContent=it?'버튼 편집':'버튼 추가';
- $('eName').value=it?.name||'';$('eUrl').value=it?.url||'';
- ek=it?.kind||kind||'app';ev=it?.via||'brave';ec=it?.color||COLORS[0];
- segSet('eKind',ek);segSet('eVia',ev);colSet(ec);
- $('eUrl').disabled=!!it?.special;
- ['eDel','eL','eR'].forEach(i=>$(i).style.display=it?'':'none');
- $('ed').showModal();
-};
-$('eKind').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ek=b.dataset.v;segSet('eKind',ek)}});
-$('eVia').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ev=b.dataset.v;segSet('eVia',ev)}});
-$('eCol').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ec=b.dataset.c;colSet(ec)}});
-$('eCancel').addEventListener('click',()=>$('ed').close());
-$('eSave').addEventListener('click',()=>{
- const name=$('eName').value.trim();let url=$('eUrl').value.trim();
- if(!name){$('eName').focus();return}
- if(!cur?.special){if(!url){$('eUrl').focus();return}if(!/^[a-z][a-z0-9+.-]*:/i.test(url))url='https://'+url}
- if(cur)Object.assign(cur,{name,kind:ek,via:ev,color:ec},cur.special?{}:{url});
- else S.items.push({id:'u'+Date.now().toString(36),kind:ek,name,url,via:ev,color:ec});
- save();render();$('ed').close();
-});
-$('eDel').addEventListener('click',()=>{if(cur){$('ed').close();del(cur)}});
-const move=dir=>{if(!cur)return;const same=S.items.filter(i=>i.kind===cur.kind),k=same.indexOf(cur),t=same[k+dir];if(!t)return;const a=S.items.indexOf(cur),b=S.items.indexOf(t);[S.items[a],S.items[b]]=[S.items[b],S.items[a]];save();render()};
-$('eL').addEventListener('click',()=>move(-1));
-$('eR').addEventListener('click',()=>move(1));
 
 /* settings */
-let sb,si;
-$('setB').addEventListener('click',()=>{$('sName').value=S.loc.name;$('sLat').value=S.loc.lat;$('sLon').value=S.loc.lon;sb=S.browser;si=S.interval;segSet('sBr',sb);segSet('sInt',si);$('sGeoMsg').textContent='';$('sd').showModal()});
+let sb;
+$('setB').addEventListener('click',()=>{$('sName').value=S.loc.name;$('sLat').value=S.loc.lat;$('sLon').value=S.loc.lon;sb=S.browser;segSet('sBr',sb);$('sGeoMsg').textContent='';$('sd').showModal()});
 $('sBr').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sb=b.dataset.v;segSet('sBr',sb)}});
-$('sInt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){si=+b.dataset.v;segSet('sInt',si)}});
 $('sGeo').addEventListener('click',()=>{
  $('sGeoMsg').textContent='위치 확인 중…';
  try{navigator.geolocation.getCurrentPosition(p=>{$('sLat').value=p.coords.latitude.toFixed(4);$('sLon').value=p.coords.longitude.toFixed(4);$('sName').value='현재 위치';$('sGeoMsg').textContent='가져왔어요'},()=>{$('sGeoMsg').textContent='위치 권한이 없어요. 위도·경도를 직접 넣어 주세요'},{timeout:10000})}catch(e){$('sGeoMsg').textContent='위치를 쓸 수 없어요'}
@@ -510,9 +397,8 @@ $('sGeo').addEventListener('click',()=>{
 $('sSave').addEventListener('click',()=>{
  const lat=parseFloat($('sLat').value),lon=parseFloat($('sLon').value);
  if(isFinite(lat)&&isFinite(lon))S.loc={name:$('sName').value.trim()||'내 위치',lat,lon};
- S.browser=sb;S.interval=si;save();render();restartShow();loadWx();$('sd').close();
+ S.browser=sb;save();render();loadWx();$('sd').close();
 });
-$('sReset').addEventListener('click',()=>{const old=S.items;S.items=DEF().items;save();render();$('sd').close();toast('버튼을 처음 상태로 되돌렸어요',()=>{S.items=old;save();render()})});
 
 /* ---------- photo frame (IndexedDB) ---------- */
 let db=null,photos=[],showT=null,flip=false;
@@ -520,41 +406,35 @@ const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('ipadDash',1);r.onu
 const tx=(mode,fn)=>new Promise((res,rej)=>{const t=db.transaction('photos',mode),s=t.objectStore('photos'),out=fn(s);t.oncomplete=()=>res(out&&out.result);t.onerror=()=>rej(t.error)});
 const loadPhotos=async()=>{
  try{db=db||await idb();const all=await tx('readonly',s=>s.getAll());photos.forEach(p=>URL.revokeObjectURL(p.url));photos=(all||[]).map(p=>({id:p.id,url:URL.createObjectURL(p.blob)}))}catch(e){photos=[]}
- if(S.pIdx>=photos.length)S.pIdx=0;show(false);restartShow();
+ if(S.pIdx>=photos.length)S.pIdx=0;rnd();if(!photos.length)show(false);restartShow();
 };
 const show=anim=>{
  const n=photos.length;$('pempty').style.display=n?'none':'grid';
- $('pcount').textContent=n?`${S.pIdx+1} / ${n} · ${S.interval>=60?S.interval/60+'분':S.interval+'초'}마다 넘김`:'사진 없음';
+ $('sPc').textContent=n?`${n}장 저장됨`:'사진 없음';
  if(!n){$('im1').classList.remove('on');$('im2').classList.remove('on');$('bgb').style.backgroundImage='';return}
  const u=photos[S.pIdx].url,a=flip?$('im2'):$('im1'),b=flip?$('im1'):$('im2');
  a.src=u;a.classList.add('on');b.classList.remove('on');flip=!flip;
  $('bgb').style.backgroundImage=`url("${u}")`;
 };
-const step=d=>{if(!photos.length)return;S.pIdx=(S.pIdx+d+photos.length)%photos.length;save();show(true)};
-const restartShow=()=>{clearInterval(showT);if(photos.length>1)showT=setInterval(()=>step(1),S.interval*1000)};
-$('prev').addEventListener('click',()=>{step(-1);restartShow()});
-$('next').addEventListener('click',()=>{step(1);restartShow()});
+const rnd=()=>{const n=photos.length;if(!n)return;if(n>1){let k;do{k=Math.floor(Math.random()*n)}while(k===S.pIdx);S.pIdx=k}else S.pIdx=0;save();show(true)};
+const restartShow=()=>{clearInterval(showT);if(photos.length>1)showT=setInterval(rnd,180000)};
 $('pf').addEventListener('change',async e=>{
  const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));e.target.value='';
  if(!files.length)return;
- try{db=db||await idb();await tx('readwrite',s=>{files.forEach(f=>s.add({blob:f,added:Date.now()}))});const before=photos.length;await loadPhotos();S.pIdx=Math.min(before,photos.length-1);save();show(true);toast(`사진 ${files.length}장 추가`)}
+ try{db=db||await idb();await tx('readwrite',s=>{files.forEach(f=>s.add({blob:f,added:Date.now()}))});await loadPhotos();toast(`사진 ${files.length}장 추가`)}
  catch(err){toast('사진을 저장하지 못했어요')}
 });
 $('sClr').addEventListener('click',async()=>{try{db=db||await idb();await tx('readwrite',s=>s.clear())}catch(e){}S.pIdx=0;save();await loadPhotos();$('sd').close();toast('사진을 모두 지웠어요')});
 
 const pv=$('pv');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')pv.classList.remove('full')});
 const full=()=>{
  const f=pv.requestFullscreen||pv.webkitRequestFullscreen;
  if(f){try{const r=f.call(pv);if(r&&r.catch)r.catch(()=>pv.classList.add('full'))}catch(e){pv.classList.add('full')}}
  else pv.classList.add('full');
 };
 const exitFull=()=>{if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}pv.classList.remove('full')};
-$('fullB').addEventListener('click',full);
 pv.addEventListener('click',()=>{if(pv.classList.contains('full')||document.fullscreenElement||document.webkitFullscreenElement)exitFull();else full()});
-let sx=null;
-pv.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-pv.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50){e.preventDefault();step(dx<0?1:-1);restartShow()}});
-document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight'){step(1);restartShow()}if(e.key==='ArrowLeft'){step(-1);restartShow()}if(e.key==='Escape')pv.classList.remove('full')});
 
 /* ---------- media via Shortcuts ---------- */
 const SC={play:'대시보드 재생',next:'대시보드 다음',prev:'대시보드 이전',vol:'대시보드 볼륨'};
@@ -568,6 +448,7 @@ $('mHelp').addEventListener('click',()=>$('md').showModal());
 $('mClose').addEventListener('click',()=>$('md').close());
 
 /* ---------- boot ---------- */
+wakeUI();
 setEng(S.engine);render();tick();setInterval(tick,1000);loadWx();setInterval(loadWx,15*60*1000);loadPhotos();
 }
 </script>

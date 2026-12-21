@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>아이패드 대시보드</title>
-<meta name="claude:search" content="아이패드 가로 화면용 홈 대시보드. 큰 시계와 날씨·미세먼지, 시간별 예보, 달력, 네이버·유튜브·유튜브 뮤직 검색창, Brave로 여는 유튜브 뮤직 바로가기, 편집 가능한 앱 버튼, 사진 액자 슬라이드쇼가 한 화면에 있습니다. 어두운 유리 카드 스타일의 스마트 디스플레이·런처 화면입니다.">
+<meta name="claude:search" content="아이패드 가로 화면용 홈 대시보드. 큰 시계와 날씨·미세먼지, 시간별 예보, 네이버·유튜브·유튜브 뮤직 검색창, Brave로 여는 유튜브 뮤직 바로가기, 단축어 앱으로 Brave 음악을 조작하는 재생·볼륨 버튼, 편집 가능한 앱 버튼, 사진 액자 슬라이드쇼가 한 화면에 있습니다. 어두운 유리 카드 스타일의 스마트 디스플레이·런처 화면입니다.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -27,11 +27,11 @@ a{color:inherit;text-decoration:none}
 .sp{flex:1}
 
 /* clock */
-.clock{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center}
+.clock{container-type:inline-size;display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center}
 .clock .top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:14px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 8px var(--good);display:inline-block;margin-right:7px}
 .dot.off{background:#6b7280;box-shadow:none}
-.time{font-size:clamp(56px,7.4vw,92px);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.time{white-space:nowrap;font-size:clamp(46px,16cqi,92px);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
 .time small{font-size:.32em;color:var(--acc);font-weight:700;margin-left:6px;letter-spacing:0}
 .date{font-size:16px;font-weight:600;color:#cfd5dc;margin-top:6px}
 .wx{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:10px 14px;text-align:right;min-width:132px}
@@ -45,19 +45,35 @@ a{color:inherit;text-decoration:none}
 .h{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px}
 .h b{font-size:15px;font-variant-numeric:tabular-nums}
 .h svg{width:24px;height:24px}
-.rain{width:8px;height:44px;border-radius:5px;background:rgba(255,255,255,.08);display:flex;align-items:flex-end;overflow:hidden}
+.rain{width:8px;height:28px;border-radius:5px;background:rgba(255,255,255,.08);display:flex;align-items:flex-end;overflow:hidden}
 .rain i{display:block;width:100%;background:linear-gradient(#7dd3fc,#3b82f6);border-radius:5px}
 .h .pp{font-size:12px;color:#93c5fd;min-height:1.2em}
 .note{font-size:12.5px;color:var(--dim);margin-top:8px}
 
 /* calendar */
 .cal{flex:1;display:flex;flex-direction:column;min-height:0}
-.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:10px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;flex:1;align-content:space-evenly}
-.cg span{padding:4px 0;border-radius:10px}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 2px;margin-top:6px;text-align:center;font-size:14px;line-height:1.2;font-variant-numeric:tabular-nums;flex:1;align-content:space-evenly}
+.cg span{padding:3px 0;border-radius:9px}
 .cg .w{font-size:13px;color:var(--dim);font-weight:700}
 .cg .su{color:#fb7185}.cg .sa{color:#7dd3fc}
 .cg .x{opacity:.25}
 .cg .td{background:var(--acc);color:#05202c;font-weight:800}
+
+/* media */
+.mc{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:10px;margin-top:12px}
+.mc button{min-height:56px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 6px 16px rgba(0,0,0,.3);display:grid;place-items:center;cursor:pointer}
+.mc button:active{transform:scale(.97)}
+.mc svg{width:26px;height:26px;fill:#fff}
+.mc .pp{border-color:rgba(92,200,242,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 18px rgba(92,200,242,.25)}
+.vol{display:flex;align-items:center;gap:12px;margin-top:12px}
+.vol svg{width:24px;height:24px;flex:none}
+.vol input{flex:1;accent-color:var(--acc);height:32px}
+.vol b{width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+.lnk{border:0;background:none;color:var(--acc);font-weight:700;font-size:13px;padding:6px 0;cursor:pointer}
+.steps{margin:0 0 10px;padding-left:20px;font-size:15px;line-height:1.55;-webkit-user-select:text;user-select:text}
+.steps li{margin-bottom:8px}
+.steps code{background:#14171b;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-family:inherit;font-weight:700;color:#fff}
+.dlgsc{max-height:min(80vh,640px);overflow-y:auto}
 
 /* top bar + search */
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -164,16 +180,23 @@ dialog h2{margin:0 0 14px;font-size:20px}
   </div>
 
   <div class="card">
-   <div class="row"><span class="lbl">시간별 날씨</span><span class="sp"></span><span class="sub" id="hilo"></span></div>
-   <div class="hours" id="hours"></div>
-   <div class="note" id="wxnote"></div>
+   <div class="row"><span class="lbl">미디어 제어</span><span class="sp"></span><button type="button" class="lnk" id="mHelp">단축어 설정 방법</button></div>
+   <div class="sub">Brave에서 재생 중인 음악을 단축어 앱으로 조작해요</div>
+   <div class="mc">
+    <button type="button" data-m="prev" aria-label="이전 곡"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
+    <button type="button" data-m="play" class="pp" aria-label="재생 또는 일시정지"><svg viewBox="0 0 24 24"><path d="M3 5v14l10-7zM15 5h2.6v14H15zM19.4 5H22v14h-2.6z"/></svg></button>
+    <button type="button" data-m="next" aria-label="다음 곡"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5v14l10.5-7z"/></svg></button>
+   </div>
+   <div class="vol"><svg viewBox="0 0 24 24" fill="#cfd5dc"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="#cfd5dc" stroke-width="2" fill="none" stroke-linecap="round"/></svg><input id="vol" type="range" min="0" max="100" step="5" aria-label="볼륨"><b id="volV"></b></div>
   </div>
 
-  <div class="card cal">
-   <div class="row"><span class="lbl" id="calT"></span><span class="sp"></span><span class="sub" id="sun"></span></div>
-   <div class="cg" id="cal"></div>
+  <div class="card" style="flex:1">
+   <div class="row"><span class="lbl">시간별 날씨</span><span class="sp"></span><span class="sub" id="hilo"></span></div>
+   <div class="hours" id="hours"></div>
+   <div class="note"><span id="sun"></span><br><span id="wxnote"></span></div>
   </div>
- </section>
+
+   </section>
 
  <section class="col" id="right">
   <div class="bar">
@@ -238,6 +261,21 @@ dialog h2{margin:0 0 14px;font-size:20px}
    <button type="button" class="ok" id="eSave">저장</button>
   </div>
  </form>
+</dialog>
+
+<dialog id="md">
+ <div class="dlgsc">
+  <h2>재생 버튼 설정 (처음 한 번)</h2>
+  <p class="sub" style="margin:0 0 12px">아이패드 <b>단축어</b> 앱에서 아래 4개를 만들어 주세요. 이름은 똑같이 써야 해요.</p>
+  <ol class="steps">
+   <li>단축어 앱 → 오른쪽 위 <b>+</b> → 이름을 <code>대시보드 재생</code>으로 바꾸고, 동작 검색에서 <b>재생/일시 정지</b>를 추가</li>
+   <li>같은 방법으로 <code>대시보드 다음</code> → <b>앞으로 건너뛰기</b></li>
+   <li><code>대시보드 이전</code> → <b>뒤로 건너뛰기</b></li>
+   <li><code>대시보드 볼륨</code> → <b>계산</b> 추가 후 <b>단축어 입력 ÷ 100</b>으로 설정 → 그 아래에 <b>음량 설정</b>을 추가하고 값에 <b>계산 결과</b>를 넣기</li>
+  </ol>
+  <p class="sub" style="margin:0">버튼을 누르면 단축어 앱이 잠깐 열렸다가 실행돼요. 화면 왼쪽 위 <b>◀ 이전 앱</b> 표시를 누르면 대시보드로 돌아와요. 처음 누를 때 "단축어를 여시겠습니까?" 창이 뜨면 열기를 눌러 주세요.</p>
+ </div>
+ <div class="acts"><span class="sp"></span><button type="button" class="ok" id="mClose">확인</button></div>
 </dialog>
 
 <dialog id="sd">
@@ -322,7 +360,6 @@ $('toastB').addEventListener('click',()=>{undoFn&&undoFn();$('toast').classList.
 
 /* ---------- clock & calendar ---------- */
 const WD=['일','월','화','수','목','금','토'];
-let lastDay='';
 const tick=()=>{
  const d=new Date(),h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0');
  const h12=h%12||12;
@@ -333,20 +370,6 @@ const tick=()=>{
  $('date').textContent=`${h<12?'오전':'오후'} · ${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`;
  $('ovd').textContent=ds;
  $('greet').textContent=h<5?'편안한 밤':h<11?'좋은 아침':h<17?'좋은 오후':h<21?'좋은 저녁':'편안한 밤';
- if(ds!==lastDay){lastDay=ds;cal(d)}
-};
-const cal=d=>{
- const y=d.getFullYear(),mo=d.getMonth(),first=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate(),pn=new Date(y,mo,0).getDate();
- $('calT').textContent=`${y}년 ${mo+1}월`;
- let c=WD.map((w,i)=>`<span class="w ${i==0?'su':i==6?'sa':''}">${w}</span>`).join('');
- const cells=Math.ceil((first+n)/7)*7;
- for(let i=0;i<cells;i++){
-  const day=i-first+1,wd=i%7;
-  if(day<1)c+=`<span class="x">${pn+day}</span>`;
-  else if(day>n)c+=`<span class="x">${day-n}</span>`;
-  else c+=`<span class="${day===d.getDate()?'td':wd==0?'su':wd==6?'sa':''}">${day}</span>`;
- }
- $('cal').innerHTML=c;
 };
 
 /* ---------- weather ---------- */
@@ -532,6 +555,17 @@ let sx=null;
 pv.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
 pv.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50){e.preventDefault();step(dx<0?1:-1);restartShow()}});
 document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight'){step(1);restartShow()}if(e.key==='ArrowLeft'){step(-1);restartShow()}if(e.key==='Escape')pv.classList.remove('full')});
+
+/* ---------- media via Shortcuts ---------- */
+const SC={play:'대시보드 재생',next:'대시보드 다음',prev:'대시보드 이전',vol:'대시보드 볼륨'};
+const runSC=(name,input)=>go('shortcuts://run-shortcut?name='+encodeURIComponent(name)+(input!=null?'&input=text&text='+encodeURIComponent(input):''));
+document.querySelector('.mc').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)runSC(SC[b.dataset.m])});
+if(S.vol==null)S.vol=50;
+$('vol').value=S.vol;$('volV').textContent=S.vol+'%';
+$('vol').addEventListener('input',()=>{$('volV').textContent=$('vol').value+'%'});
+$('vol').addEventListener('change',()=>{S.vol=+$('vol').value;save();runSC(SC.vol,S.vol)});
+$('mHelp').addEventListener('click',()=>$('md').showModal());
+$('mClose').addEventListener('click',()=>$('md').close());
 
 /* ---------- boot ---------- */
 setEng(S.engine);render();tick();setInterval(tick,1000);loadWx();setInterval(loadWx,15*60*1000);loadPhotos();

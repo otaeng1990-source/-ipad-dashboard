@@ -41,14 +41,15 @@ a{color:inherit;text-decoration:none}
 .wx .aq{font-size:12.5px;font-weight:700}
 
 /* hourly */
-.hours{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:12px;text-align:center}
-.h{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px}
+.wxc{padding:14px 18px}
+.hours{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;margin-top:8px;text-align:center}
+.h{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:13px}
 .h b{font-size:15px;font-variant-numeric:tabular-nums}
-.h svg{width:24px;height:24px}
-.rain{width:8px;height:28px;border-radius:5px;background:rgba(255,255,255,.08);display:flex;align-items:flex-end;overflow:hidden}
+.h svg{width:22px;height:22px}
+.rain{width:8px;height:16px;border-radius:5px;background:rgba(255,255,255,.08);display:flex;align-items:flex-end;overflow:hidden}
 .rain i{display:block;width:100%;background:linear-gradient(#7dd3fc,#3b82f6);border-radius:5px}
 .h .pp{font-size:12px;color:#93c5fd;min-height:1.2em}
-.note{font-size:12.5px;color:var(--dim);margin-top:8px}
+.note{font-size:13px;color:var(--dim);margin-top:6px}
 
 /* calendar */
 .cal{flex:1;display:flex;flex-direction:column;min-height:0}
@@ -60,14 +61,17 @@ a{color:inherit;text-decoration:none}
 .cg .td{background:var(--acc);color:#05202c;font-weight:800}
 
 /* media */
-.mc{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:10px;margin-top:12px}
-.mc button{min-height:56px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 6px 16px rgba(0,0,0,.3);display:grid;place-items:center;cursor:pointer}
+.med{flex:1;display:flex;flex-direction:column}
+.mc{flex:1;display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:12px;margin-top:14px;min-height:110px}
+.mc button{min-height:96px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 6px 16px rgba(0,0,0,.3);display:grid;place-items:center;cursor:pointer}
 .mc button:active{transform:scale(.97)}
-.mc svg{width:26px;height:26px;fill:#fff}
+.mc svg{width:40px;height:40px;fill:#fff}
+.mc .pp svg{width:52px;height:52px}
 .mc .pp{border-color:rgba(92,200,242,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 18px rgba(92,200,242,.25)}
-.vol{display:flex;align-items:center;gap:12px;margin-top:12px}
-.vol svg{width:24px;height:24px;flex:none}
-.vol input{flex:1;accent-color:var(--acc);height:32px}
+.vol{display:flex;align-items:center;gap:14px;margin-top:16px}
+.vol svg{width:28px;height:28px;flex:none}
+.vol input{flex:1;accent-color:var(--acc);height:44px}
+.vol b{font-size:17px}
 .vol b{width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
 .wk{border:0;background:none;color:var(--dim);font-size:13px;padding:8px 0;cursor:pointer}
 .lnk{border:0;background:none;color:var(--acc);font-weight:700;font-size:13px;padding:6px 0;cursor:pointer}
@@ -163,7 +167,7 @@ dialog h2{margin:0 0 14px;font-size:20px}
    </div>
   </div>
 
-  <div class="card">
+  <div class="card med">
    <div class="row"><span class="lbl">미디어 제어</span><span class="sp"></span><button type="button" class="lnk" id="mHelp">단축어 설정 방법</button></div>
    <div class="sub">Brave에서 재생 중인 음악을 단축어 앱으로 조작해요</div>
    <div class="mc">
@@ -174,10 +178,10 @@ dialog h2{margin:0 0 14px;font-size:20px}
    <div class="vol"><svg viewBox="0 0 24 24" fill="#cfd5dc"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="#cfd5dc" stroke-width="2" fill="none" stroke-linecap="round"/></svg><input id="vol" type="range" min="0" max="100" step="5" aria-label="볼륨"><b id="volV"></b></div>
   </div>
 
-  <div class="card" style="flex:1">
+  <div class="card wxc">
    <div class="row"><span class="lbl">시간별 날씨</span><span class="sp"></span><span class="sub" id="hilo"></span></div>
    <div class="hours" id="hours"></div>
-   <div class="note"><span id="sun"></span><br><span id="wxnote"></span></div>
+   <div class="note"><span id="sun"></span> · <span id="wxnote"></span></div>
   </div>
 
    </section>
